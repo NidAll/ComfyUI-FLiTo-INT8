@@ -1,0 +1,16 @@
+Native ComfyUI integration of FLiTo. Package code is GPL-3.0.
+
+The architecture and one-step sampling equations follow Apple's FLiTo
+(github.com/apple-aiml-research/ml-flito, apple/FLiTo@c672b01568d2541820e26509a7b577bf3607c27d).
+The code here is a separate implementation. ComfyUI-FLiTo by Denis Kochetov and the diffusers port by OzzyGT
+were read as references for the equations.
+
+FLiTo weights, converted or not:
+Apple Machine Learning Research Model is licensed under the Apple Machine Learning Research Model License Agreement.
+See licenses/Apple-AMLR.txt. Research purposes only, no commercial use. Files written by scripts/quantize.py are
+Model Derivatives: tensors renamed and merged, constants folded, precision changed.
+
+DINOv2 ViT-L/14 with registers (timm/vit_large_patch14_reg4_dinov2.lvd142m): Apache-2.0, see licenses/Apache-2.0.txt.
+TRELLIS sparse-structure decoder (microsoft/TRELLIS-image-large): MIT, see licenses/MIT-TRELLIS.txt.
+
+No endorsement by Apple, Meta, Microsoft or Comfy-Org is implied.

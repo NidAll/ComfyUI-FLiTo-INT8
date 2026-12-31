@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-flito-int8"
+description = "Apple FLiTo for ComfyUI: one image to 3D Gaussians in one step, with INT8 ConvRot weights and INT8 attention"
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/NidAll/ComfyUI-FLiTo-INT8"
+
+[tool.comfy]
+PublisherId = "nidall"
+DisplayName = "FLiTo Native"
+Icon = ""

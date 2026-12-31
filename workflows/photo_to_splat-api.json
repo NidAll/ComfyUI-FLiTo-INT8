@@ -1,0 +1,92 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadBackgroundRemovalModel",
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    }
+  },
+  "3": {
+    "class_type": "RemoveBackground",
+    "inputs": {
+      "bg_removal_model": [
+        "2",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "resolution": 1024
+    }
+  },
+  "4": {
+    "class_type": "FLiToLoader",
+    "inputs": {
+      "model_name": "flito_1step_int8_convrot.safetensors",
+      "attention": "auto"
+    }
+  },
+  "5": {
+    "class_type": "FLiToEncodeImage",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "mask": [
+        "3",
+        0
+      ],
+      "keep_optical_axis": true
+    }
+  },
+  "6": {
+    "class_type": "FLiToGenerate",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "cond": [
+        "5",
+        0
+      ],
+      "seed": 0,
+      "sh_degree": 3,
+      "min_opacity": 0.0
+    }
+  },
+  "7": {
+    "class_type": "FLiToSplatToPLY",
+    "inputs": {
+      "splat": [
+        "6",
+        0
+      ],
+      "index": 0
+    }
+  },
+  "8": {
+    "class_type": "SaveGaussianSplat",
+    "inputs": {
+      "model_3d": [
+        "7",
+        0
+      ],
+      "filename_prefix": "3d/flito",
+      "viewport_state": "",
+      "width": 1024,
+      "height": 1024
+    }
+  }
+}
